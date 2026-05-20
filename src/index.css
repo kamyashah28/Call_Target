@@ -1,0 +1,337 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+html {
+  overflow-x: clip;
+}
+
+#root {
+  min-width: 0;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-sans);
+  --font-body: var(--font-sans);
+
+  --color-primary: #00355f;
+  --color-on-primary: #ffffff;
+  /* Used by bg-primary + text-primary-foreground (Sidebar logo, avatars, pagination); must be explicit in v4 */
+  --color-primary-foreground: #ffffff;
+  --color-surface: #f3faff;
+  --color-on-surface: #071e27;
+  --color-surface-container: #dbf1fe;
+  --color-surface-container-high: #d5ecf8;
+  --color-surface-container-highest: #cfe6f2;
+  /* shadcn-style tokens used by layout/components (Tailwind v4 requires explicit @theme colors) */
+  --color-border: #cfe6f2;
+  --color-surface-muted: #f1f5f9;
+  --color-muted: #64748b;
+}
+
+body {
+  font-family: var(--font-body);
+  @apply min-w-0 bg-surface text-on-surface font-sans font-normal antialiased;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(0, 53, 95, 0.08), transparent 30%),
+    radial-gradient(circle at 100% 100%, rgba(0, 53, 95, 0.05), transparent 32%);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+@layer components {
+  .card {
+    @apply bg-white/95 backdrop-blur-sm border border-border rounded-2xl shadow-sm;
+  }
+
+  .card-pad {
+    @apply p-5 sm:p-6;
+  }
+
+  /* Panel header (used above tables / sections inside page panels) */
+  .panel-header {
+    @apply px-4 py-3 sm:px-6 sm:py-4 border-b border-border bg-slate-50/80;
+  }
+
+  .panel-header-title {
+    @apply text-sm font-bold text-slate-800 uppercase tracking-wider;
+  }
+
+  .section-title {
+    @apply text-lg sm:text-xl md:text-2xl font-bold text-primary;
+  }
+
+  .section-subtitle {
+    @apply text-sm font-normal text-slate-500;
+  }
+
+  /* In-page content hierarchy (Settings, forms, filter panels) */
+  .content-heading {
+    @apply text-lg font-bold text-primary;
+  }
+
+  .content-subheading {
+    @apply text-sm font-normal text-on-surface;
+  }
+
+  /** Dense uppercase label (filters, metric titles, profile rows) */
+  .compact-label {
+    @apply text-[10px] font-medium uppercase tracking-widest text-slate-500;
+  }
+
+  /** Metric / stat card title — not a page header; keep regular weight */
+  .metric-label {
+    @apply text-[10px] font-normal uppercase tracking-widest text-slate-500 leading-tight break-words hyphens-auto;
+  }
+
+  .metric-caption {
+    @apply mt-0.5 text-[11px] font-normal text-slate-400 tabular-nums truncate;
+  }
+
+  .metric-value-lg {
+    @apply mt-2 text-2xl sm:text-3xl font-normal tabular-nums tracking-tighter text-primary min-h-[2rem] flex items-center;
+  }
+
+  .metric-footnote {
+    @apply mt-auto pt-2 text-xs font-normal text-slate-500 line-clamp-2;
+  }
+
+  /** Intro / helper copy under page sections */
+  .page-lead {
+    @apply text-sm font-normal text-slate-600;
+  }
+
+  .page-highlight {
+    @apply text-sm font-normal text-primary leading-snug;
+  }
+
+  /** Emphasized values (profile fields, names in headers) */
+  .text-value {
+    @apply font-normal text-on-surface;
+  }
+
+  /** White surfaced inputs (date pickers, highlighted fields) */
+  .input-elevated {
+    @apply w-full min-h-[2.75rem] rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-normal text-slate-800 outline-none focus:border-primary/35 focus:ring-4 focus:ring-primary/10;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8);
+    transition-property: box-shadow, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+
+  /** Read-only computed display (e.g. week range) */
+  .input-display-readonly {
+    @apply flex min-h-[2.75rem] w-full items-center rounded-xl border border-slate-200/80 bg-slate-100 px-3 py-2.5 text-sm font-normal tabular-nums text-slate-800;
+  }
+
+  /** Inset panels inside settings / forms */
+  .settings-well {
+    @apply rounded-2xl border border-border bg-surface-muted/40 p-5;
+  }
+
+  /** Stat / KPI cards shared shell */
+  .stat-card-surface {
+    @apply bg-white border-border shadow-sm transition-all duration-200 hover:shadow-lg hover:-translate-y-px;
+  }
+
+  /* Responsive improvements */
+  .table-container {
+    @apply overflow-x-auto -mx-1 rounded-2xl border border-border bg-white shadow-sm;
+  }
+
+  .table-wrap {
+    @apply bg-white rounded-2xl shadow-sm border border-border overflow-hidden;
+  }
+
+  /* Standard data table (desktop) — use across Dashboard, Users, Targets, Call summary */
+  .data-table {
+    @apply w-full min-w-0 text-left border-collapse text-sm;
+  }
+
+  .data-th {
+    @apply px-3 py-2.5 text-[10px] font-bold text-slate-500 uppercase tracking-[0.14em] align-middle leading-tight;
+  }
+
+  .data-td {
+    @apply px-3 py-2.5 text-sm align-middle leading-snug text-slate-800;
+  }
+
+  .data-tr {
+    @apply transition-colors hover:bg-slate-50/80;
+  }
+
+  .data-thead-row {
+    @apply border-b border-border bg-slate-50;
+  }
+
+  .data-tbody {
+    @apply divide-y divide-border;
+  }
+
+  /** Horizontal scroll region wrapping `.data-table` (legacy / wide exports) */
+  .data-table-scroll {
+    @apply -mx-px min-w-0 overflow-x-auto overscroll-x-contain;
+    scrollbar-color: rgb(148 163 184 / 0.45) transparent;
+  }
+
+  .data-table-scroll::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .data-table-scroll::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: rgb(148 163 184 / 0.75);
+  }
+
+  .data-table-scroll::-webkit-scrollbar-track {
+    border-radius: 9999px;
+    background-color: rgb(241 245 249);
+  }
+
+  /** Extra end padding so last column (e.g. Actions) stays clear of scroll edge */
+  .data-table-scroll-padded {
+    @apply pr-3 sm:pr-4 lg:pr-5;
+  }
+
+  /** Fit table to parent width — no horizontal scrollbar */
+  .data-table-container {
+    @apply min-w-0 w-full overflow-x-hidden;
+  }
+
+  /** Full-width loading / empty row inside `.data-table` */
+  .data-table-state-cell {
+    @apply px-3 lg:px-4 py-8 lg:py-10 text-center text-xs font-normal text-slate-500;
+  }
+
+  .empty-state {
+    @apply p-6 bg-white border border-slate-100 rounded-2xl shadow-sm text-center text-slate-500 font-normal;
+  }
+
+  /* Main app pages: consistent vertical rhythm inside MainLayout */
+  .page-shell {
+    @apply space-y-6 md:space-y-8;
+  }
+
+  /* Mobile / tablet list rows — same surface as dashboard cards */
+  .list-card-mobile {
+    @apply rounded-2xl border border-border bg-surface-muted/80 p-5 shadow-sm;
+  }
+
+  /* Centered auth / password flows */
+  .auth-shell {
+    @apply min-h-dvh bg-surface flex items-center justify-center p-4 sm:p-6;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(0, 53, 95, 0.08), transparent 30%),
+      radial-gradient(circle at 100% 100%, rgba(0, 53, 95, 0.05), transparent 32%);
+  }
+
+  .auth-card {
+    @apply w-full max-w-md sm:max-w-lg space-y-6 bg-white/95 backdrop-blur-sm border border-border rounded-2xl shadow-sm p-5 sm:p-8;
+  }
+
+  /* Large content panels (tables, lists) — same shell as dashboard table */
+  .page-panel {
+    @apply rounded-2xl border border-border bg-white shadow-sm overflow-hidden;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all select-none;
+    @apply focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#00355f]/15;
+    @apply disabled:opacity-60 disabled:pointer-events-none;
+  }
+
+  .btn-sm {
+    @apply px-3 py-2 text-sm;
+  }
+
+  .btn-md {
+    @apply px-4 py-2.5 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-sm;
+  }
+
+  .btn-primary {
+    @apply bg-[#00355f] text-white shadow-sm hover:bg-[#002a4d] active:scale-[0.99];
+  }
+
+  .btn-secondary {
+    @apply bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 active:scale-[0.99];
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-slate-600 hover:bg-slate-100;
+  }
+
+  .icon-btn {
+    @apply inline-flex items-center justify-center rounded-lg p-2 transition-all;
+    @apply text-slate-400 hover:text-[#00355f] hover:bg-blue-50;
+    @apply focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#00355f]/15;
+  }
+
+  .icon-btn-danger {
+    @apply text-slate-400 hover:text-rose-600 hover:bg-rose-50;
+  }
+
+  .input {
+    @apply w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none transition-all;
+    @apply focus:ring-4 focus:ring-[#00355f]/10;
+  }
+
+  .select {
+    @apply w-full min-h-11 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-normal text-slate-800 shadow-sm;
+    @apply outline-none transition-colors hover:border-slate-300 focus:ring-4 focus:ring-[#00355f]/10;
+    @apply disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .form-label {
+    @apply text-xs font-medium text-slate-500 uppercase tracking-wider;
+  }
+
+  .form-help {
+    @apply text-xs font-normal text-slate-500;
+  }
+
+  .form-error {
+    @apply text-xs font-semibold text-rose-600;
+  }
+
+  /* Non-editable fields (read-only / disabled) — visually distinct from normal inputs */
+  .input:disabled,
+  .input[readonly] {
+    @apply cursor-not-allowed bg-slate-100 text-slate-600 border-slate-200;
+    @apply focus:ring-0 shadow-none;
+  }
+
+  .input-error,
+  .input.input-error {
+    @apply border-2 border-rose-600 bg-rose-50/40 text-rose-900;
+    @apply focus:border-rose-500 focus:ring-rose-300/50;
+  }
+
+  /* Use with type="search" when a custom clear control is provided (avoids double X in WebKit/Chromium). */
+  .search-input-custom-clear::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+}
+
+/* Custom scrollbar for better look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-300;
+}

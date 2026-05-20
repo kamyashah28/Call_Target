@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Call target">
+  <rect width="32" height="32" rx="8" fill="#00355f"/>
+  <!-- Target rings (call goals / targets) -->
+  <circle cx="16" cy="15" r="9" fill="none" stroke="#ffffff" stroke-width="1.75" opacity="0.95"/>
+  <circle cx="16" cy="15" r="5.5" fill="none" stroke="#ffffff" stroke-width="1.75" opacity="0.95"/>
+  <circle cx="16" cy="15" r="2.25" fill="#ffffff"/>
+  <!-- Handset curve (calls) -->
+  <path
+    fill="none"
+    stroke="#cfe6f2"
+    stroke-width="1.85"
+    stroke-linecap="round"
+    d="M9.5 24.5c0-3.2 2.9-5.8 6.5-5.8s6.5 2.6 6.5 5.8"
+  />
+</svg>
